@@ -165,7 +165,7 @@ const I=[
 ["19.2","Comprovante(s) de retenções, se for o caso",P,"ret"]];
 const $=s=>document.querySelector(s),g=i=>$("#"+i).value,st={},ob={},on={},rows=[];let dirty=false;
 // URL da aplicação web do Google Apps Script: cole aqui após publicar o script.
-const URL_REGISTRO="https://script.google.com/a/macros/pbh.gov.br/s/AKfycbxCilWc--pf2v-MUV7rOl0xoEoy-mrqXevauNe8PRabIxh4fAY5McI9-i-yPfkB4DsA/exec";
+const URL_REGISTRO="https://script.google.com/macros/s/AKfycbxHCYuaBXQcgEOZzKH4W6fM9654TDv-fG6qLOQFAv6oqo0xCp7q54-oXmS-Nh3qv9KP/exec";
 $("#dc").value=new Date().toISOString().slice(0,10);
 $("#fl").innerHTML=Object.entries(FL).map(([k,v])=>`<label><input type="checkbox" data-k="${k}">${v}</label>`).join("");
 I.forEach(([id,t,l,f])=>{const d=document.createElement("div");d.className="it"+(id.includes(".")?" sub":"");
