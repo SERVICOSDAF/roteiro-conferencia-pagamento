@@ -78,7 +78,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <main>
 <section><h2>Dados do processo</h2>
 <div class="g">
-<label>Nº do processo BHDigital<input id="np"></label>
+<label>Nº do processo BHDigital<input id="np" required></label>
+<label>Fornecedor<input id="fo" required></label>
+<label>U.O<input id="uo" required placeholder="Ex.: 3503"></label>
+<label>Área / Gerência<input id="ar" required placeholder="Ex.: GEFIN"></label>
 <label>Tipo de processo<select id="tp"><option>Solicitação de pagamento (BHTRANS)<option>Solicitação de pagamento (FMU)<option>Adiantamento financeiro (BHTRANS)<option>Adiantamento financeiro (FMU)<option>Prestação de contas (BHTRANS)<option>Prestação de contas (FMU)</select></label>
 <label>Responsável pela conferência<input id="rs"></label>
 <label>Data da conferência<input id="dc" type="date"></label>
@@ -101,7 +104,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <p class="nt">Alguns processos, por se referirem a despesas executadas de forma diferenciada, poderão conter outros documentos e roteiro de conferência específicos.</p></section>
 <section><h2>Resultado e parecer</h2><div class="st" id="st"></div>
 <textarea id="pa" aria-label="Parecer"></textarea>
-<div class="ac"><button id="cp">Copiar parecer</button><button class="s" id="rg">Regerar parecer</button><button id="xl">Exportar para Excel</button><button id="pdf">Gerar PDF</button><button class="s" id="nv">Nova conferência</button></div>
+<div class="ac"><button id="cp">Copiar parecer</button><button class="s" id="rg">Regerar parecer</button><button id="xl">Exportar para Excel</button><button id="reg">Finalizar e registrar inconsistências</button><button id="pdf">Gerar PDF</button><button class="s" id="nv">Nova conferência</button></div>
 <p class="nt" id="msg">Para salvar em PDF, use Imprimir (Ctrl+P) e escolha “Salvar como PDF”.</p></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
@@ -161,6 +164,8 @@ const I=[
 ["19.1","Comprovante(s) de pagamento, se for o caso",P],
 ["19.2","Comprovante(s) de retenções, se for o caso",P,"ret"]];
 const $=s=>document.querySelector(s),g=i=>$("#"+i).value,st={},ob={},on={},rows=[];let dirty=false;
+// URL da aplicação web do Google Apps Script: cole aqui após publicar o script.
+const URL_REGISTRO="https://script.google.com/a/macros/pbh.gov.br/s/AKfycbxCilWc--pf2v-MUV7rOl0xoEoy-mrqXevauNe8PRabIxh4fAY5McI9-i-yPfkB4DsA/exec";
 $("#dc").value=new Date().toISOString().slice(0,10);
 $("#fl").innerHTML=Object.entries(FL).map(([k,v])=>`<label><input type="checkbox" data-k="${k}">${v}</label>`).join("");
 I.forEach(([id,t,l,f])=>{const d=document.createElement("div");d.className="it"+(id.includes(".")?" sub":"");
@@ -197,6 +202,18 @@ nos.forEach(n=>L.push(`- Item ${n.id}: ${n.t} (Fundamentação: ${n.l}).${n.o?" 
 $("#pa").value=L.join("\n")}
 $("#pa").oninput=()=>dirty=true;
 $("#rg").onclick=()=>{dirty=false;up()};
+$("#reg").onclick=async()=>{
+ const m=$("#msg"); up();
+ if(!g("np").trim()||!g("fo").trim()||!g("uo").trim()||!g("ar").trim()) {m.textContent="Preencha Processo, Fornecedor, U.O. e Área antes de registrar.";return}
+ if(URL_REGISTRO==="COLE_AQUI_A_URL_DO_APPS_SCRIPT"||!URL_REGISTRO.startsWith("https://script.google.com/")){m.textContent="Integração ainda não configurada. Publique o Apps Script e cole sua URL no código do portal.";return}
+ const inconsistencias=rows.filter(r=>!r.d.hidden&&st[r.id]==="n").map(r=>({item:r.id,observacao:(ob[r.id]||"").trim()}));
+ if(!inconsistencias.length){m.textContent="Não há itens marcados como Não. Nenhuma inconsistência para registrar.";return}
+ if(inconsistencias.some(x=>!x.observacao)){m.textContent="Preencha a observação de todos os itens marcados como Não.";return}
+ const payload={processo:g("np").trim(),fornecedor:g("fo").trim(),uo:g("uo").trim(),area:g("ar").trim(),data:g("dc")?g("dc").slice(5,7)+"/"+g("dc").slice(0,4):"",tipo:g("tp"),responsavel:g("rs"),inconsistencias};
+ if(!confirm(`Serão enviados ${inconsistencias.length} registro(s) de inconsistência para a base Google Sheets. Continuar?`))return;
+ try{await fetch(URL_REGISTRO,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});m.textContent="Envio solicitado ao Google Sheets. Como o serviço usa envio cross-origin, o portal não consegue confirmar a gravação; confira a base antes de fechar o processo."}
+ catch(e){m.textContent="Falha ao enviar os dados: "+(e.message||e)+". Verifique a URL e a conexão."}
+};
 $("#pdf").onclick=()=>{up();$("#msg").textContent="O PDF incluirá somente Dados do processo e Resultado e parecer. Na janela de impressão, selecione ‘Salvar como PDF’.";window.print()};
 $("#nv").onclick=()=>location.reload();
 $("#cp").onclick=()=>{const t=$("#pa");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
