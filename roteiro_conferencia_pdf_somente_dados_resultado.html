@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roteiro de Conferência de Processo de Pagamento</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f8;--sf:#fff;--tx:#1b2631;--mu:#5b6876;--bd:#d6dde4;--ac:#0b6b73;--acb:#e1f1f2;--ok:#1b7f45;--okb:#e2f3e9;--no:#b3261e;--nob:#fde8e6;--wa:#8a5a00;--wab:#fff1d4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--sf:#19212a;--tx:#e5eaef;--mu:#9aa8b6;--bd:#2d3945;--ac:#4cc0c9;--acb:#14303a;--ok:#5cd08a;--okb:#14301f;--no:#ff8a80;--nob:#3a1d1b;--wa:#f2bf5e;--wab:#38290d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161c;--sf:#19212a;--tx:#e5eaef;--mu:#9aa8b6;--bd:#2d3945;--ac:#4cc0c9;--acb:#14303a;--ok:#5cd08a;--okb:#14301f;--no:#ff8a80;--nob:#3a1d1b;--wa:#f2bf5e;--wab:#38290d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sf)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 14px}
+.hw{max-width:940px;margin:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hw h1{font-size:16px;margin:0;flex:1 1 260px}
+.meter{flex:1 1 240px}
+.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+.meter small{color:var(--mu)}
+main{max-width:940px;margin:auto;padding:14px}
+section{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mu)}
+input,select,textarea{width:100%;box-sizing:border-box;margin-top:3px;padding:7px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.fl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.fl label{display:flex;gap:6px;align-items:center;color:var(--tx)}
+.fl input{width:auto;margin:0}
+.it{border-top:1px solid var(--bd);padding:10px 0}
+.it:first-of-type{border-top:0}
+.it.sub{margin-left:18px;border-left:3px solid var(--acb);padding-left:10px}
+.h{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.h b{min-width:34px;color:var(--ac)}
+.t{flex:1 1 300px}
+.t small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.seg{display:flex;gap:0}
+.seg button{padding:6px 12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer;margin-left:-1px}
+.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button[aria-pressed=true][data-v=s]{background:var(--okb);color:var(--ok);border-color:var(--ok);position:relative}
+.seg button[aria-pressed=true][data-v=n]{background:var(--nob);color:var(--no);border-color:var(--no);position:relative}
+.seg button[aria-pressed=true][data-v=x]{background:var(--acb);color:var(--ac);border-color:var(--ac);position:relative}
+.chip{margin:6px 0 0 44px;font-size:13px;padding:3px 8px;border-radius:5px;display:none;width:fit-content}
+.chip.ok{display:block;background:var(--okb);color:var(--ok)}
+.chip.wa{display:block;background:var(--wab);color:var(--wa)}
+.it textarea{margin:8px 0 0 44px;width:calc(100% - 44px);min-height:54px}
+.it textarea.req{border-color:var(--no)}
+.st{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.st span{padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--bd)}
+#pa{min-height:260px;font-size:14px}
+.ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ac button{padding:8px 14px;border-radius:6px;border:1px solid var(--ac);background:var(--ac);color:var(--bg);font:inherit;cursor:pointer}
+.ac button.s{background:none;color:var(--ac)}
+.nt{color:var(--mu);font-size:13px}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important;color:#111!important;font-size:10pt}
+  header{position:static;background:#fff!important;border-bottom:1px solid #999;padding:0 0 10px}
+  header .meter{display:none}
+  main{max-width:none;margin:0;padding:10px 0}
+  section{background:#fff!important;color:#111!important;border:1px solid #bbb;border-radius:0;padding:10px;margin-bottom:10px;break-inside:auto}
+  main > section:nth-of-type(2){display:none!important}
+  .ac,.fl,.nt{display:none!important}
+  .seg button{display:none!important}
+  .seg button[aria-pressed=true]{display:inline-block!important;background:#eee!important;color:#111!important;border:1px solid #777!important}
+  input,select,textarea{background:#fff!important;color:#111!important;border:1px solid #aaa!important}
+  .it{break-inside:avoid}
+  .it textarea{display:block!important;min-height:30px}
+  #pa{min-height:120px;white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<header><div class="hw"><h1>Roteiro de conferência de processo de pagamento – BHTRANS e FMU</h1>
+<div class="meter"><div class="bar"><i id="bar"></i></div><small id="mt">0 de 0 itens respondidos</small></div></div></header>
+<main>
+<section><h2>Dados do processo</h2>
+<div class="g">
+<label>Nº do processo BHDigital<input id="np"></label>
+<label>Tipo de processo<select id="tp"><option>Solicitação de pagamento (BHTRANS)<option>Solicitação de pagamento (FMU)<option>Adiantamento financeiro (BHTRANS)<option>Adiantamento financeiro (FMU)<option>Prestação de contas (BHTRANS)<option>Prestação de contas (FMU)</select></label>
+<label>Responsável pela conferência<input id="rs"></label>
+<label>Data da conferência<input id="dc" type="date"></label>
+<label>Data do empenho<input id="de" type="date"></label>
+<label>Início da prestação/entrega<input id="di" type="date"></label>
+<label>Fim da prestação/entrega<input id="df" type="date"></label>
+<label>Emissão do documento fiscal<input id="dn" type="date"></label>
+<label>Ateste do fiscal<input id="da" type="date"></label>
+<label>Mês de competência na NPD<input id="cm" type="month"></label>
+<label>Validade do SUCAF/certidões<input id="vs" type="date"></label>
+<label>Valor bruto da nota (R$)<input id="vb" type="number" step="0.01" min="0"></label>
+<label>Retenções (R$)<input id="vr" type="number" step="0.01" min="0"></label>
+<label>Abatimentos (R$)<input id="va" type="number" step="0.01" min="0"></label>
+<label>Valor líquido na NPD (R$)<input id="vl" type="number" step="0.01" min="0"></label>
+</div>
+<div class="fl" id="fl"></div>
+<p class="nt">Os campos de data e valor alimentam as validações automáticas. As opções acima mostram ou ocultam os itens “se for o caso”.</p>
+</section>
+<section><h2>Itens de conferência</h2><div id="its"></div>
+<p class="nt">Alguns processos, por se referirem a despesas executadas de forma diferenciada, poderão conter outros documentos e roteiro de conferência específicos.</p></section>
+<section><h2>Resultado e parecer</h2><div class="st" id="st"></div>
+<textarea id="pa" aria-label="Parecer"></textarea>
+<div class="ac"><button id="cp">Copiar parecer</button><button class="s" id="rg">Regerar parecer</button><button id="xl">Exportar para Excel</button><button id="pdf">Gerar PDF</button><button class="s" id="nv">Nova conferência</button></div>
+<p class="nt" id="msg">Para salvar em PDF, use Imprimir (Ctrl+P) e escolha “Salvar como PDF”.</p></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+const A="Lei Federal nº 4.320/1964",D="Decreto Municipal nº 10.710/2001",L14="Lei Federal nº 14.133/2021",N=A+", arts. 62 e 63; "+D+", art. 13, §2º, inc. IV",S="Lei Federal nº 14.133/2021, art. 68; Decreto Municipal nº 11.245/2003",P=A+", art. 64 e 65; Decreto nº 10.710/2001, art. 99",F9=A+", art. 63; "+D+", art. 13, §2º, inc. III",E=A+", art. 61",D4="Débitos de tributos e multas com a Fazenda Municipal (certidão positiva): científicar o fornecedor da compensação com o crédito existente (abatimento na NPD)";
+const FL={pos:"Certidão positiva de débitos",mul:"Há multa a apurar",per:"Bem de uso permanente",ret:"Há retenções na fonte",aba:"Há abatimentos (multa, depósito judicial)"};
+const I=[
+["1","Capa do processo ou serviço que vier a substituí-lo no BHDigital","Instrução de Serviço SMAGEA nº 015/2014 ou publicação do serviço no BHDigital"],
+["2","Processo devidamente instruído na ordem cronológica do fato","IN nº 008/2003 do TCE"],
+["3","Solicitação de compra/serviço ou outros documentos de formalização da demanda, preenchida e assinada (BH45/GRP)",D+", art. 13, §2º, inc. I; "+L14+", art. 12, inc. VII"],
+["4","SUCAF válido ou certidões de regularidade fiscal, social e trabalhista, conforme o caso",S],
+["4.1","Notificação para regularidade do SUCAF ou das certidões, se for o caso",S],
+["4.2",D4,"Lei Municipal nº 1.310/1966, art. 79","pos"],
+["5","Nota de Empenho – NE",A+", art. 61; IN nº 008/2003 do TCE/MG; "+D+", arts. 88 a 92"],
+["5.1","Empenho prévio",A+", art. 60; "+D+", art. 88"],
+["5.2","Espécie de empenho indicada corretamente",E],
+["5.3","Classificação orçamentária, com natureza da despesa condizente com o bem adquirido ou serviço prestado",E],
+["5.4","Fonte de recursos adequada",E],
+["5.5","Modalidade licitatória adequada",E],
+["5.6","Vínculo adequado",E],
+["5.7","Número do processo administrativo relativo à contratação",E],
+["5.8","Histórico esclarecedor da despesa incorrida",E],
+["5.9","Assinatura do ordenador",E],
+["6","Autorização de fornecimento devidamente enviada para o fornecedor, se for o caso",D+", art. 13, §2º, inc. II"],
+["7","Cópia da publicação no DOM da portaria de gestor e fiscal de contrato",L14+", art. 8º, §3º e art. 117; Decreto Municipal nº 18.324/2023"],
+["8","Termo de recebimento provisório, se for o caso",L14+", art. 140"],
+["9","Documento fiscal",F9],
+["9.1","Ateste do fiscal em data posterior ao fornecimento do bem ou à prestação do serviço e à data de emissão",F9],
+["9.2","Informação do período de prestação do serviço ou data da entrega das mercadorias ou bens",F9+"; Decreto Municipal nº 17.174/2019, art. 49"],
+["9.3","Valor bruto de acordo com o que foi contratado",A+", art. 8º"],
+["9.4","Retenção do ISSQN na fonte, se for o caso (verificar o fato gerador)","Lei Municipal nº 8.725/2003, arts. 20, 21, 22; Decreto Municipal nº 17.174/2019; Lei Municipal nº 9.145/2006","ret"],
+["9.5","Retenção do INSS, se for o caso (verificar o fato gerador)","IN RFB nº 2.110/2022, a partir do art. 108","ret"],
+["9.6","Retenção do IR, se for o caso (verificar o fato gerador)","IN RFB nº 1.234/2012; Decreto Federal nº 9.580/2018","ret"],
+["9.7","Retenção do PIS/COFINS/CSLL, se for o caso (verificar o fato gerador)","Lei Complementar 123/2006; Lei Federal nº 10.833/2003","ret"],
+["10","Checklist contábil executado",D+", art. 13, §2º, inc. IV"],
+["11","Relatório de desempenho do fornecedor",D+", art. 13, §2º, inc. VIII"],
+["12","Nova consulta ao SUCAF para verificação de sua validade ou das certidões, conforme o caso","Decreto Municipal nº 11.245/2003"],
+["12.1",D4,"Lei Municipal nº 1.310/1968, art. 79","pos"],
+["13","Notificação para regularidade do SUCAF ou das certidões, se for o caso","Súmula nº 65 da CTGM"],
+["14","Nota de Pagamento da Despesa – NPD",N],
+["14.1","Dados do credor de acordo com o real titular do direito adquirido",N],
+["14.2","Instrução de pagamento de acordo com o informado/encaminhado pelo credor",N],
+["14.3","Se indicada conta de terceiros, indicação dos dados do procurador",N],
+["14.4","Registro do título cadastrado de acordo com o respectivo documento fiscal",N],
+["14.5","Categoria corretamente indicada",N],
+["14.6","Código de rendimento DIRF condizente com a contratação e a legislação aplicada","MAFON vigente"],
+["14.7","Código da natureza de rendimentos para EFD-Reinf apropriado para a contratação e a legislação aplicada","IN RFB nº 2.043/2021"],
+["14.8","Data de vencimento conforme prazo da contratação ou vencimento de guias e demais documentos, ou excepcionalidade justificada e autorizada pelo ordenador",N],
+["14.9","Mês de competência de acordo com o documento fiscal e com o mês de prestação de serviços ou fornecimento dos bens",N],
+["14.10","Valor das retenções corretamente demonstrado, se for o caso",N,"ret"],
+["14.11","Abatimentos diversos, como multa aplicada, depósito judicial parcial e outros, se for o caso",N,"aba"],
+["15","Memorando do cadastro patrimonial na aquisição de equipamentos e bens de uso permanente em data anterior ao pagamento",N,"per"],
+["16","Notificação do prazo de apresentação de defesa quanto à aplicação de multa ao fornecedor, na hipótese de atraso ou descumprimento do contrato",D+", art. 13, §2º, inc. V","mul"],
+["17","Defesa apresentada pelo fornecedor, se for o caso",D+", art. 13, §2º, inc. VI","mul"],
+["18","Ato de aplicação da multa, se for o caso",D+", art. 13, §2º, inc. VII","mul"],
+["19","Ordem de pagamento/borderô, se for o caso",P],
+["19.1","Comprovante(s) de pagamento, se for o caso",P],
+["19.2","Comprovante(s) de retenções, se for o caso",P,"ret"]];
+const $=s=>document.querySelector(s),g=i=>$("#"+i).value,st={},ob={},on={},rows=[];let dirty=false;
+$("#dc").value=new Date().toISOString().slice(0,10);
+$("#fl").innerHTML=Object.entries(FL).map(([k,v])=>`<label><input type="checkbox" data-k="${k}">${v}</label>`).join("");
+I.forEach(([id,t,l,f])=>{const d=document.createElement("div");d.className="it"+(id.includes(".")?" sub":"");
+d.innerHTML=`<div class="h"><b>${id}</b><div class="t">${t}<small>${l}</small></div><div class="seg">${[["s","Sim"],["n","Não"],["x","N/A"]].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="false">${n}</button>`).join("")}</div></div><div class="chip"></div><textarea hidden placeholder="Descreva a inconsistência (obrigatório quando marcar Não)"></textarea>`;
+d.querySelector(".seg").onclick=e=>{const v=e.target.dataset.v;if(!v)return;st[id]=st[id]===v?null:v;up()};
+d.querySelector("textarea").oninput=e=>{ob[id]=e.target.value;up()};
+$("#its").append(d);rows.push({id,t,l,f,d})});
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",()=>{if(e.dataset.k)on[e.dataset.k]=e.checked;up()}));
+const fmt=d=>d.split("-").reverse().join("/"),brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function checks(){const c={},ok=[1,""],bad=m=>[0,m];
+const da=g("da"),dn=g("dn"),df=g("df"),de=g("de"),di=g("di"),cm=g("cm"),vs=g("vs"),dc=g("dc"),vb=g("vb"),vl=g("vl");
+if(da&&(dn||df)){const m=[dn,df].filter(Boolean).sort().pop();c["9.1"]=da>m?ok:bad(`Ateste em ${fmt(da)} deve ser posterior a ${fmt(m)}.`)}
+if(de&&di)c["5.1"]=de<=di?ok:bad(`Empenho em ${fmt(de)} é posterior ao início da prestação (${fmt(di)}).`);
+if(cm&&df)c["14.9"]=cm===df.slice(0,7)?ok:bad(`Competência ${cm.slice(5)}/${cm.slice(0,4)} difere do mês do fim da prestação (${df.slice(5,7)}/${df.slice(0,4)}).`);
+if(vb!==""&&vl!==""){const e=+vb-(+g("vr")||0)-(+g("va")||0);c["14.10"]=Math.abs(e-vl)<.005?ok:bad(`Líquido esperado ${brl(e)}; informado ${brl(+vl)}.`)}
+if(vs&&dc)c["12"]=vs>=dc?ok:bad(`SUCAF/certidões venceram em ${fmt(vs)}.`);
+return c}
+function up(){const c=checks(),R={s:0,n:0,x:0,p:0,o:0},nos=[],al=[];
+rows.forEach(({id,t,l,f,d})=>{const v=!f||on[f];d.hidden=!v;const a=st[id];
+d.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===a));
+const ta=d.querySelector("textarea");ta.hidden=a!=="n";ta.classList.toggle("req",a==="n"&&!ob[id]);
+const ch=d.querySelector(".chip"),k=c[id];ch.className="chip";
+if(k&&v){ch.className="chip "+(k[0]?"ok":"wa");ch.textContent=k[0]?"Conferido pelos dados informados.":"Atenção: "+k[1];if(!k[0])al.push(`Item ${id}: ${k[1]}`)}
+if(!v)return;if(a){R[a]++;if(a==="n"){nos.push({id,t,l,o:ob[id]||""});if(!ob[id])R.o++}}else R.p++});
+const tot=R.s+R.n+R.x+R.p,ans=tot-R.p,cf=R.s+R.n?Math.round(R.s/(R.s+R.n)*100):0;
+$("#bar").style.width=(tot?ans/tot*100:0)+"%";$("#mt").textContent=`${ans} de ${tot} itens respondidos · conformidade ${cf}%`;
+$("#st").innerHTML=[`Sim: ${R.s}`,`Não: ${R.n}`,`N/A: ${R.x}`,`Pendentes: ${R.p}`,`Conformidade: ${cf}%`,`Alertas: ${al.length}`].map(x=>`<span>${x}</span>`).join("");
+if(dirty)return;const L=[`Processo BHDigital nº ${g("np")||"(não informado)"} – ${g("tp")}.`,`Conferência em ${g("dc")?fmt(g("dc")):"—"}${g("rs")?" por "+g("rs"):""}.`,""];
+if(R.p)L.push(`Conferência incompleta: ${R.p} item(ns) sem resposta.`);
+if(R.o)L.push(`${R.o} item(ns) marcado(s) como Não sem observação.`);
+if(!R.p&&!R.o&&!R.n&&!al.length)L.push("Processo apto para prosseguimento: todos os itens aplicáveis foram atendidos e as validações de datas e valores não apontaram inconsistências.");
+else if(R.n||al.length){L.push("Recomenda-se devolver o processo para regularização das seguintes inconsistências:");
+nos.forEach(n=>L.push(`- Item ${n.id}: ${n.t} (Fundamentação: ${n.l}).${n.o?" Observação: "+n.o:""}`));al.forEach(a=>L.push("- "+a))}
+$("#pa").value=L.join("\n")}
+$("#pa").oninput=()=>dirty=true;
+$("#rg").onclick=()=>{dirty=false;up()};
+$("#pdf").onclick=()=>{up();$("#msg").textContent="O PDF incluirá somente Dados do processo e Resultado e parecer. Na janela de impressão, selecione ‘Salvar como PDF’.";window.print()};
+$("#nv").onclick=()=>location.reload();
+$("#cp").onclick=()=>{const t=$("#pa");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+$("#msg").textContent=ok?"Parecer copiado.":"Não foi possível copiar sozinho: o texto está selecionado, use Ctrl+C."};
+$("#xl").onclick=async()=>{const m=$("#msg"),E=window.ExcelJS;
+if(!E){m.textContent="A biblioteca do Excel não carregou. Verifique a conexão e recarregue a página.";return}
+try{up();const c=checks(),fm=i=>g(i)?fmt(g(i)):"",nu=i=>g(i)===""?null:+g(i),vis=id=>{const r=rows.find(x=>x.id===id);return !r.f||on[r.f]};
+const hd=r=>{r.font={bold:true,color:{argb:"FFFFFFFF"}};r.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0B6B73"}}};
+const wb=new E.Workbook(),w1=wb.addWorksheet("Itens de conferência",{views:[{state:"frozen",ySplit:5}]}),cn={s:0,n:0,x:0,p:0},T={s:"Sim",n:"Não",x:"Não se aplica"};
+w1.columns=[{width:8},{width:70},{width:16},{width:45},{width:40},{width:40}];
+w1.addRow(["ROTEIRO DE CONFERÊNCIA DE PROCESSO DE PAGAMENTO – BHTRANS E FMU"]).font={bold:true,size:13};
+w1.addRow(["Nº processo BHDigital",g("np")]);w1.addRow(["Tipo de processo",g("tp")]);w1.addRow([]);
+hd(w1.addRow(["Item","Documentação","Resposta","Fundamentação legal","Observação","Validação automática"]));
+rows.forEach(({id,t,l,f})=>{const v=!f||on[f],a=v?st[id]:"x",k=v?c[id]:null;cn[a||"p"]++;
+const r=w1.addRow([id,t,T[a]||null,l,v?(ob[id]||null):"Não aplicável (opção não marcada)",k&&!k[0]?k[1]:null]);
+r.alignment={wrapText:true,vertical:"top"};
+r.getCell(3).dataValidation={type:"list",allowBlank:true,formulae:['"Sim,Não,Não se aplica"'],showErrorMessage:true,errorTitle:"Valor inválido",error:"Escolha Sim, Não ou Não se aplica."}});
+const r1=5+rows.length,S=`'Itens de conferência'!C6:C${r1}`,fill=a=>({fill:{type:"pattern",pattern:"solid",bgColor:{argb:a}}});
+w1.addConditionalFormatting({ref:`C6:C${r1}`,rules:[{type:"cellIs",operator:"equal",formulae:['"Sim"'],style:fill("FFE2F3E9")},{type:"cellIs",operator:"equal",formulae:['"Não"'],style:fill("FFFDE8E6")}]});
+const w2=wb.addWorksheet("Resultado e parecer");w2.columns=[{width:38},{width:75}];
+w2.addRow(["RESULTADO E PARECER"]).font={bold:true,size:13};w2.addRow([]);hd(w2.addRow(["Resultado","Valor"]));
+w2.addRow(["Itens Sim",{formula:`COUNTIF(${S},"Sim")`,result:cn.s}]);
+w2.addRow(["Itens Não",{formula:`COUNTIF(${S},"Não")`,result:cn.n}]);
+w2.addRow(["Itens Não se aplica",{formula:`COUNTIF(${S},"Não se aplica")`,result:cn.x}]);
+w2.addRow(["Itens pendentes",{formula:`COUNTBLANK(${S})`,result:cn.p}]);
+const cr=w2.addRow(["Conformidade (Sim ÷ Sim + Não)",{formula:"IF(B4+B5=0,0,B4/(B4+B5))",result:cn.s+cn.n?cn.s/(cn.s+cn.n):0}]);cr.getCell(2).numFmt="0%";
+for(let i=4;i<=8;i++)w2.getCell("B"+i).alignment={horizontal:"left"};
+w2.addRow([]);hd(w2.addRow(["Validações automáticas","Resultado"]));
+const en=Object.entries(c).filter(([id])=>vis(id));
+if(!en.length)w2.addRow(["Nenhuma validação executada","Preencha as datas e os valores para validar."]);
+en.forEach(([id,k])=>w2.addRow(["Item "+id,k[0]?"Conferido":"Atenção: "+k[1]]));
+w2.addRow([]);hd(w2.addRow(["Dados informados","Valor"]));
+[["Data da conferência",fm("dc")],["Responsável pela conferência",g("rs")],["Data do empenho",fm("de")],["Início da prestação/entrega",fm("di")],["Fim da prestação/entrega",fm("df")],["Emissão do documento fiscal",fm("dn")],["Ateste do fiscal",fm("da")],["Mês de competência na NPD",g("cm")?g("cm").slice(5)+"/"+g("cm").slice(0,4):""],["Validade do SUCAF/certidões",fm("vs")],["Valor bruto da nota (R$)",nu("vb")],["Retenções (R$)",nu("vr")],["Abatimentos (R$)",nu("va")],["Valor líquido na NPD (R$)",nu("vl")]].forEach(x=>{const r=w2.addRow(x);r.getCell(2).alignment={horizontal:"left"};if(typeof x[1]==="number")r.getCell(2).numFmt="#,##0.00"});
+w2.addRow([]);hd(w2.addRow(["Parecer",""]));
+$("#pa").value.split("\n").forEach(x=>{const r=w2.addRow([x]);w2.mergeCells(`A${r.number}:B${r.number}`);r.alignment={wrapText:true,vertical:"top"};r.height=Math.max(15,Math.ceil(x.length/105)*15)});
+const nm="roteiro-conferencia-"+(g("np").replace(/[^\w-]+/g,"_")||"processo")+".xlsx",buf=await wb.xlsx.writeBuffer(),a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+m.textContent="Arquivo Excel gerado."}catch(e){m.textContent="Não foi possível gerar o Excel: "+((e&&e.message)||"erro")+"."}};
+up();
+</script>
+</body>
+</html>
